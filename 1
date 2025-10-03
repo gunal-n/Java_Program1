@@ -1,0 +1,150 @@
+import java.util.Scanner;
+
+class Movie {
+    String title;
+    String director;
+    String producer;
+    String[] actors;
+    int totalRating;
+
+    // Constructor to initialize the movie details
+    Movie(String title, String director, String producer, String[] actors) {
+        this.title = title;
+        this.director = director;
+        this.producer = producer;
+        this.actors = actors;
+        this.totalRating = 0;
+    }
+
+    // Method to calculate total review rating
+    void calculateReview() {
+        Scanner sc = new Scanner(System.in);
+        String[] factors = {
+            "Acting (Characters & Performance)",
+            "Dialogue (Storytelling & Context)",
+            "Cinematography (Visual Language & Lighting, Setting, Wardrobe)",
+            "Editing (Pace & Effects)",
+            "Soundtrack (Sound Design & Film Score)"
+        };
+
+        int sum = 0;
+        System.out.println("\nEnter star rating (0-10) for each factor:");
+        for (String factor : factors) {
+            System.out.print(factor + ": ");
+            int rating = sc.nextInt();
+
+            // ✅ Validation: ensure rating is between 0-10
+            while (rating < 0 || rating > 10) {
+                System.out.print("Invalid rating! Enter again (0-10): ");
+                rating = sc.nextInt();
+            }
+            sum += rating;
+        }
+        this.totalRating = sum;
+    }
+
+    // Method to give recommendation based on rating
+    void giveRecommendation() {
+        System.out.println("\nTotal Rating: " + totalRating + "/50");
+
+        if (totalRating < 10) {
+            System.out.println("Recommendation: ❌ Not at all recommended, worst!!!");
+        } else if (totalRating >= 10 && totalRating < 25) {
+            System.out.println("Recommendation: 😐 Average");
+        } else if (totalRating >= 25 && totalRating < 35) {
+            System.out.println("Recommendation: 🙂 Watchable");
+        } else if (totalRating >= 35 && totalRating < 45) {
+            System.out.println("Recommendation: 👍 Recommended");
+        } else {
+            System.out.println("Recommendation: 🌟 Highly Recommended");
+        }
+    }
+
+    // Method to display movie details
+    void displayMovieDetails() {
+        System.out.println("\n----- Movie Details -----");
+        System.out.println("Title: " + title);
+        System.out.println("Director: " + director);
+        System.out.println("Producer: " + producer);
+        System.out.print("Actors: ");
+        for (String actor : actors) {
+            System.out.print(actor + " ");
+        }
+        System.out.println();
+    }
+}
+
+public class movies {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Step 1: Take movie details
+        System.out.print("Enter movie title: ");
+        String title = sc.nextLine();
+
+        System.out.print("Enter director: ");
+        String director = sc.nextLine();
+
+        System.out.print("Enter producer: ");
+        String producer = sc.nextLine();
+
+        System.out.print("Enter number of actors: ");
+        int numActors = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        String[] actors = new String[numActors];
+        for (int i = 0; i < numActors; i++) {
+            System.out.print("Enter actor " + (i + 1) + ": ");
+            actors[i] = sc.nextLine();
+        }
+
+        // Step 2: Create movie object
+        Movie m = new Movie(title, director, producer, actors);
+
+        // Step 3: Display movie details
+        m.displayMovieDetails();
+
+        // Step 4: Take ratings & calculate review
+        m.calculateReview();
+
+        // Step 5: Give recommendation
+        m.giveRecommendation();
+
+        sc.close();
+    }
+}
+
+import java.util.Scanner;
+
+public class Letter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Step 1: Take input
+        String s = sc.nextLine();
+        int n = s.length();
+        int[] shifts = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            shifts[i] = sc.nextInt();
+        }
+
+        // Step 2: Convert string to char array for easy modification
+        char[] result = s.toCharArray();
+
+        // Step 3: Compute cumulative shifts from right to left
+        long totalShift = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            totalShift += shifts[i];
+            totalShift %= 26; // Only 26 letters, so take mod 26
+
+            // Shift character
+            result[i] = (char) ((result[i] - 'a' + totalShift) % 26 + 'a');
+        }
+
+        // Step 4: Print final shifted string
+        System.out.println(new String(result));
+
+        sc.close();
+    }
+}
